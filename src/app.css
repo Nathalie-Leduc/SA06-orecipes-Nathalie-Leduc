@@ -1,9 +1,19 @@
 /* dans ce fichier on place le CSS global, par exemple pour la balise body, ou pour tous les h1 du site */
-@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
+
+:root {
+  --primary-color: #c56e33;
+  --balance-color-light: #f4f4f4;
+  --balance-color-regular: #d0d1d0;
+  --balance-color-dark: #252525;
+  --border-radius: 8px;
+}
 
 body {
-  font-family: 'Roboto', sans-serif;
+  font-family: "Roboto", sans-serif;
   margin: 0;
-  background-color: #f9f9f9;
+  background-color: var(--balance-color-light);
   color: #333;
+  font-size: 16px;
+  box-sizing: border-box;
 }

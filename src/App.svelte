@@ -1,213 +1,278 @@
-<!-- ce fichier contient le JS (partie script), le HTML, et le CSS (partie
-style) pour ton site de recettes-->
 <script>
-  import Markdown from 'svelte-exmarkdown';
+  import Markdown from "svelte-exmarkdown";
+  import Icon from "@iconify/svelte";
 
- // Étape 2 : tableau contenant les 3 premières recettes du fichier data.md
-const recipes = $state([
-  {
-    nom: "Spaghetti Carbonara",
-    image: "spaghetti-carbonara.webp",
-    description: "- Cuire les spaghettis al dente.\n- Faire revenir les lardons et ajouter la crème.\n- Mélanger le tout avec du parmesan et servir."
-  },
-  {
-    nom: "Poulet Tikka Masala",
-    image: "poulet-tikka-masala.webp",
-    description: "- Mariner le poulet dans le yaourt et les épices.\n- Cuire le poulet et préparer la sauce tomate épicée.\n- Mélanger le tout et servir avec du riz."
-  },
-  {
-    nom: "Salade César",
-    image: "salade-cesar.webp",
-    description: "- Mélanger la laitue, le poulet et les croûtons.\n- Ajouter le parmesan et la sauce César.\n- Servir frais."
-  },
-  {
-    nom: "Ratatouille",
-    image: "ratatouille.webp",
-    description: "- Couper les légumes en dés.\n- Faire revenir dans l'huile d'olive.\n- Laisser mijoter jusqu'à tendreté."
-  },
-  {
-    nom: "Sushi Maki",
-    image: "sushi-maki.webp",
-    description: "- Cuire le riz à sushi.\n- Rouler le riz et le poisson dans les feuilles de nori.\n- Couper en tranches et servir avec du soja."
-  },
-  {
-    nom: "Tarte Tatin",
-    image: "tarte-tatin.webp",
-    description: "- Caraméliser les pommes.\n- Couvrir avec la pâte et enfourner.\n- Retourner la tarte avant de servir."
-  },
-  {
-    nom: "Soupe à l'oignon",
-    image: "soupe-a-l-oignon.webp",
-    description: "- Faire revenir les oignons.\n- Ajouter le bouillon et laisser mijoter.\n- Servir avec des croûtons gratinés."
-  },
-  {
-    nom: "Couscous Royal",
-    image: "couscous-royal.webp",
-    description: "- Cuire la semoule de couscous.\n- Préparer les légumes et la viande.\n- Servir avec le bouillon épicé."
-  },
-  {
-    nom: "Guacamole",
-    image: "guacamole.webp",
-    description: "- Écraser les avocats.\n- Ajouter l'oignon, la tomate et le citron.\n- Assaisonner et servir frais."
-  },
-  {
-    nom: "Quiche Lorraine",
-    image: "quiche-lorraine.webp",
-    description: "- Préparer la pâte brisée.\n- Mélanger les œufs, la crème et les lardons.\n- Cuire au four jusqu'à dorure."
-  }
-]);
+  const recipes = $state([
+    {
+      id: 1,
+      title: "Spaghetti Carbonara",
+      image: "spaghetti-carbonara.webp",
+      description:
+        "- Cuire les spaghettis al dente.\n- Faire revenir les lardons et ajouter la crème.\n- Mélanger le tout avec du parmesan et servir.",
+    },
+    {
+      id: 2,
+      title: "Spaghetti Bolognaise",
+      image: "spaghetti-bolognaise.webp",
+      description:
+        "- Cuire les spaghettis al dente.\n- Faire revenir les lardons et ajouter la sauce tomate.\n- Mélanger le tout avec du parmesan et servir.",
+    },
+    {
+      id: 3,
+      title: "Poulet Tikka Masala",
+      image: "poulet-tikka-masala.webp",
+      description:
+        "- Mariner le poulet dans le yaourt et les épices.\n- Cuire le poulet et préparer la sauce tomate épicée.\n- Mélanger le tout et servir avec du riz.",
+    },
+    {
+      id: 4,
+      title: "Salade César",
+      image: "salade-cesar.webp",
+      description:
+        "- Mélanger la laitue, le poulet et les croûtons.\n- Ajouter le parmesan et la sauce César.\n- Servir frais.",
+    },
+    {
+      id: 5,
+      title: "Ratatouille",
+      image: "ratatouille.webp",
+      description:
+        "- Couper les légumes en dés.\n- Faire revenir dans l'huile d'olive.\n- Laisser mijoter jusqu'à tendreté.",
+    },
+    {
+      id: 6,
+      title: "Sushi Maki",
+      image: "sushi-maki.webp",
+      description:
+        "- Cuire le riz à sushi.\n- Rouler le riz et le poisson dans les feuilles de nori.\n- Couper en tranches et servir avec du soja.",
+    },
+    {
+      id: 7,
+      title: "Tarte Tatin",
+      image: "tarte-tatin.webp",
+      description:
+        "- Caraméliser les pommes.\n- Couvrir avec la pâte et enfourner.\n- Retourner la tarte avant de servir.",
+    },
+    {
+      id: 8,
+      title: "Soupe à l'oignon",
+      image: "soupe-a-l-oignon.webp",
+      description:
+        "- Faire revenir les oignons.\n- Ajouter le bouillon et laisser mijoter.\n- Servir avec des croûtons gratinés.",
+    },
+    {
+      id: 9,
+      title: "Couscous Royal",
+      image: "couscous-royal.webp",
+      description:
+        "- Cuire la semoule de couscous.\n- Préparer les légumes et la viande.\n- Servir avec le bouillon épicé.",
+    },
+    {
+      id: 10,
+      title: "Guacamole",
+      image: "guacamole.webp",
+      description:
+        "- Écraser les avocats.\n- Ajouter l'oignon, la tomate et le citron.\n- Assaisonner et servir frais.",
+    },
+    {
+      id: 11,
+      title: "Quiche Lorraine",
+      image: "quiche-lorraine.webp",
+      description:
+        "- Préparer la pâte brisée.\n- Mélanger les œufs, la crème et les lardons.\n- Cuire au four jusqu'à dorure.",
+    },
+  ]);
 
-let countClicks = $state(0);
-
-// Je crée une nouvelle variable à àjouter à mon state
-// afin de filtrer les recettes présentes sur le site
-let filterRecipeName = $state('');
-
-// L'élément à cet endroit n'existe pas encore... Svelte ne l'a pas encore créé
-// const button = document.querySelector("button");
-
-// button.addEventListener("click", () => {
-//   countClicks++;
-// });
-
-// J'ai une fonction déclarée me permettant d'indiquer
-// ce que je souhaite faire lorsque je clique sur mon bouton
-function handleClick() {
-  countClicks++;
-}
-
-// Imaginons que l'on souhaite ajouter cette recette au tableau 'recipes'
-const newRecipe = {
-    nom: "Welsh",
-    image: "spaghetti-carbonara.webp",
-    description: "- Mettre le pain au fond du récipient.\n- Remplir le récipient de cheddar fondu.\n- Ajouter un oeuf et enfournez pendant 15 minutes."
-  };
-
-  // On simule l'ajout d'une recette à notre tableau...
-  // Problème : le tableau n'est pas mis à jour
-  setTimeout(() => {
-    recipes.push(newRecipe);
-  }, 2000); // 2000 = 2000ms soit 2 secondes
-
+  let filterRecipeName = $state("");
 </script>
 
 <div class="container">
   <header>
+    <!-- Logo du site -->
     <a href="/">
-      <img src="logo.png" alt="Logo" class="logo" aria-hidden="true">
+      <img src="logo.png" alt="Logo" class="logo" aria-hidden="true" />
     </a>
+
+    <!-- Filtre de recherche de recettes -->
+    <form>
+      <input
+        type="text"
+        placeholder="Rechercher une recette"
+        bind:value={filterRecipeName}
+      />
+    </form>
   </header>
 
-  <!-- Svelte va écrire pour nous le JavaScript à créer pour insérer les éléments dans le DOM -->
-  <!-- Svelte va demander à ajouter en attribut les événements à créer simultanément  -->
-  <!-- En mettant l'attribut onclick, Svelte va gérer l'événement (la création et la fonction à lier) -->
-  <!-- Pour ajouter un événement, on l'ajotue en attribut et on le préfixe par "on", ex : onclick, onsubmit, etc... -->
-   <!-- On passe la fonction sans mettre les parenthèses -->
-  <!-- <p>
-    <button onclick={handleClick}>
-      Nombre de clics : {countClicks}
-    </button>
-  </p> -->
+  <!-- Section principale du site -->
+  <main>
+    <section class="add-recipe">
+      <h2>Ajouter une recette</h2>
+      <form>
+        <label
+          >Titre
+          <input type="text" name="title" aria-label="Titre de la recette" />
+        </label>
+        <label
+          >Image URL
+          <input type="text" name="image" aria-label="URL de l'image" />
+        </label>
+        <label
+          >Description
+          <textarea name="description" aria-label="Description de la recette"
+          ></textarea>
+        </label>
+        <button type="submit" aria-label="Ajouter votre recette">Ajouter</button
+        >
+      </form>
+    </section>
 
-  <!-- Je vais ajouter un champ de recherche pour filtrer mes recettes -->
-  <form action="">
-    <div>
-      <label>Filtrer les recettes
-        <!-- Si je souhaite récupérer les modifications de manière instantanée -->
-        <!-- Je vais lier (bind) l'attribut "value" à une propriété de mon state (filterRecipeName) -->
-        <input type="text" placeholder="Ex : welsh" bind:value={filterRecipeName}>
-      </label>
-      <span>Le filtre à appliquer : {filterRecipeName}</span>
-    </div>
-  </form>
-
-
-<!-- Challenge n°1 (c) Kaouther Ferchichi -->
-
-  <section class="recipes">
-    {#each recipes as recipe}
-      <article class="card">
-        <img src="{recipe.image}" alt={`Image de ${recipe.nom}`} />
-        <h2 class="recipe-title">{recipe.nom}</h2>
-          <Markdown md={recipe.description} />
-      </article>
-    {/each}
-  </section>
+    <!-- Section avec les recettes -->
+    <section class="recipes">
+      {#each recipes as recipe}
+        {#if recipe.title
+          .toLowerCase()
+          .includes(filterRecipeName.toLowerCase())}
+          <article>
+            <div class="article-btns">
+              <button aria-label="Modifier">
+                <div class="btn-icon">
+                  <Icon icon="typcn:pencil" width="20" height="20" />
+                </div>
+              </button>
+              <button aria-label="Supprimer">
+                <div class="btn-icon">
+                  <Icon icon="typcn:times-outline" width="20" height="20" />
+                </div>
+              </button>
+            </div>
+            <div class="article-image">
+              <img src={recipe.image} alt={`Image de ${recipe.title}`} />
+            </div>
+            <h2>{recipe.title}</h2>
+            <Markdown md={recipe.description} />
+          </article>
+        {/if}
+      {/each}
+    </section>
+  </main>
 </div>
 
-
 <style>
+  /* Conteneur */
   .container {
-    padding: 2rem;
+    padding: 1rem;
+    max-width: 1200px;
+    margin: auto;
   }
 
+  /* Entête de page */
   header {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    margin-bottom: 2rem;
+    justify-content: space-between;
+    img,
+    form {
+      padding: 1rem;
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      align-items: center;
+
+      input {
+        width: 90%;
+        margin: auto;
+      }
+    }
   }
 
-  .logo {
-    height: 80px;
+  /* Formulaire d'ajout d'une recette */
+  .add-recipe {
+    margin: 2rem 0;
+
+    form {
+      display: flex;
+      flex-direction: column;
+      row-gap: 1rem;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+    }
+
+    button {
+      background-color: var(--primary-color);
+      color: var(--balance-color-light);
+      width: fit-content;
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--border-radius);
+      border: none;
+    }
   }
 
+  /* Liste des articles */
   .recipes {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 2rem;
-    justify-content: flex-start;
+
+    /* Définition d'un article */
+    article {
+      position: relative;
+      padding: 1rem;
+      box-shadow: 2px 2px 5px grey;
+      border-radius: 0.5rem;
+
+      /* Bloc des boutons de commandes */
+      .article-btns {
+        position: absolute;
+        top: -0.5rem;
+        right: -0.5rem;
+        display: flex;
+        gap: 0.5rem;
+
+        /* Bouton d'action sur un article */
+        button {
+          border-radius: 1rem;
+          width: 2rem;
+          height: 2rem;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          background-color: var(--primary-color);
+          border: none;
+          color: var(--balance-color-light);
+
+          /* Règle un problème de centrage de l'icône */
+          .btn-icon {
+            height: 20px;
+          }
+        }
+      }
+
+      /* Bloc comprenant l'image de la recette */
+      .article-image {
+        width: 100%;
+        height: 30%;
+        overflow: hidden;
+        border-radius: 0.5rem;
+        display: flex;
+        align-items: center;
+
+        /* Image de la recette */
+        img {
+          width: 100%;
+        }
+      }
+    }
   }
 
-  .card {
-    flex: 1 1 calc(33.333% - 2rem);
-    box-sizing: border-box;
-    background-color: #fff;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    padding: 1rem;
+  /* Composants */
+  input,
+  textarea {
+    width: 100%;
+    border: solid 1px rgb(205, 203, 203);
+    padding: 0.24rem;
+    border-radius: var(--border-radius);
   }
-
-.card img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  border-radius: 6px;
-  margin-bottom: 0.5rem;
-}
-
-.recipe-title {
-  font-size: 1.2rem;
-  margin-left: 0.5rem;
-  margin-bottom: 0.5rem;
-  text-align: left;
-}
-
-.card ul {
-  padding-left: 1.5rem; /* retrait à droite */
-  padding-right: 1rem;
-}
-
-.card li {
-  margin-bottom: 0.5rem;
-  list-style-type: disc;
-}
-
-.recipe-step {
-  margin-left: 1rem;
-  margin-right: 0.5rem;
-  margin-bottom: 0.5rem;
-  list-style-type: disc;
-}
-
-@media (max-width: 900px) {
-  .card {
-    flex: 1 1 calc(50% - 2rem);
-  }
-}
-
-@media (max-width: 600px) {
-  .card {
-    flex: 1 1 100%;
-  }
-}
 </style>
