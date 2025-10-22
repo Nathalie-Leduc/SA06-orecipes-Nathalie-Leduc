@@ -1,85 +1,7 @@
 <script>
   import RecipeCard from "./components/RecipeCard.svelte";
 
-  let recipes = $state([
-    {
-      id: 1,
-      title: "Spaghetti Carbonara",
-      image: "spaghetti-carbonara.webp",
-      description:
-        "- Cuire les spaghettis al dente.\n- Faire revenir les lardons et ajouter la crème.\n- Mélanger le tout avec du parmesan et servir.",
-    },
-    {
-      id: 2,
-      title: "Spaghetti Bolognaise",
-      image: "spaghetti-bolognaise.webp",
-      description:
-        "- Cuire les spaghettis al dente.\n- Faire revenir les lardons et ajouter la sauce tomate.\n- Mélanger le tout avec du parmesan et servir.",
-    },
-    {
-      id: 3,
-      title: "Poulet Tikka Masala",
-      image: "poulet-tikka-masala.webp",
-      description:
-        "- Mariner le poulet dans le yaourt et les épices.\n- Cuire le poulet et préparer la sauce tomate épicée.\n- Mélanger le tout et servir avec du riz.",
-    },
-    {
-      id: 4,
-      title: "Salade César",
-      image: "salade-cesar.webp",
-      description:
-        "- Mélanger la laitue, le poulet et les croûtons.\n- Ajouter le parmesan et la sauce César.\n- Servir frais.",
-    },
-    {
-      id: 5,
-      title: "Ratatouille",
-      image: "ratatouille.webp",
-      description:
-        "- Couper les légumes en dés.\n- Faire revenir dans l'huile d'olive.\n- Laisser mijoter jusqu'à tendreté.",
-    },
-    {
-      id: 6,
-      title: "Sushi Maki",
-      image: "sushi-maki.webp",
-      description:
-        "- Cuire le riz à sushi.\n- Rouler le riz et le poisson dans les feuilles de nori.\n- Couper en tranches et servir avec du soja.",
-    },
-    {
-      id: 7,
-      title: "Tarte Tatin",
-      image: "tarte-tatin.webp",
-      description:
-        "- Caraméliser les pommes.\n- Couvrir avec la pâte et enfourner.\n- Retourner la tarte avant de servir.",
-    },
-    {
-      id: 8,
-      title: "Soupe à l'oignon",
-      image: "soupe-a-l-oignon.webp",
-      description:
-        "- Faire revenir les oignons.\n- Ajouter le bouillon et laisser mijoter.\n- Servir avec des croûtons gratinés.",
-    },
-    {
-      id: 9,
-      title: "Couscous Royal",
-      image: "couscous-royal.webp",
-      description:
-        "- Cuire la semoule de couscous.\n- Préparer les légumes et la viande.\n- Servir avec le bouillon épicé.",
-    },
-    {
-      id: 10,
-      title: "Guacamole",
-      image: "guacamole.webp",
-      description:
-        "- Écraser les avocats.\n- Ajouter l'oignon, la tomate et le citron.\n- Assaisonner et servir frais.",
-    },
-    {
-      id: 11,
-      title: "Quiche Lorraine",
-      image: "quiche-lorraine.webp",
-      description:
-        "- Préparer la pâte brisée.\n- Mélanger les œufs, la crème et les lardons.\n- Cuire au four jusqu'à dorure.",
-    },
-  ]);
+  let recipes = $state([]);
 
   let filterRecipeName = $state("");
 
@@ -90,33 +12,58 @@
   });
 
   // Fonction d'ajout d'une recette
-  function addRecipe(event) {
+  async function addRecipe(event) {
     // Je dois stopper l'événement par défaut
     // du formulaire par le navigateur
     event.preventDefault();
 
-    // ... ? C'est quoi cet opérateur ?
-    // Spread Operator => va permettre de faire une copie des propriétés d'un objet
-    // On recrée un objet, on lui attribue les propriétés de newRecipe
-    // Puis on lui attribue un id calculé sur la longueur actuelle du tableau
-    const recipeToAdd = { ...newRecipe, id: recipes.length + 1 };
+    // 1 - Je renseigne l'adresse de l'API pour récupérer mes données
+    const apiEndpoint = "http://localhost:3000/recipes";
 
-    // Ensuite, je vais pusher la copie de mon objet (recipeToAdd)
-    recipes.push(recipeToAdd);
-    console.table($state.snapshot(recipes));
+    // J'utilise fetch() pour faire appel à mon API
+    // repsonse contient toutes les infos renvoyés par le serveur
+    // MDN : https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
+    const response = await fetch(apiEndpoint, {
+      method: "POST", // J'indique ici quel type de requête je fais
+      headers: {
+        // Spécifier le format des données
+        // 'Content-Type' est une clé liée à la propriété headers
+        // qui permet de spécifier le type de données à passer
+        "Content-Type": "application/json",
+      },
+      // On va renseigner le corps de la requête (body)
+      // en traduisant l'objet newRecipe au format JSON
+      body: JSON.stringify(newRecipe),
+    });
 
-    // Réinitialiser les champs
-
-    // Version longue et verbeuse mais efficace
-    // newRecipe.id = null;
-    // newRecipe.title = "";
-    // newRecipe.description = "";
-    // newRecipe.image = "";
+    // ! Le push sur le state, c'est pas ouf...
+    // Il faudrait vérifier cela autrement... ($effect)...
+    recipes.push(newRecipe);
 
     // Version old but gold
     const addRecipeForm = document.getElementById("add-recipe");
     addRecipeForm.reset();
   }
+
+  // Fonction de récupération des recettes
+  // au lancement de notre application
+  async function getRecipes() {
+    // 1 - Je renseigne l'adresse de l'API pour récupérer mes données
+    const apiEndpoint = "http://localhost:3000/recipes";
+
+    // J'utilise fetch() pour faire appel à mon API
+    // repsonse contient toutes les infos renvoyés par le serveur
+    // MDN : https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
+    const response = await fetch(apiEndpoint);
+
+    // On va traduire au format JSON le corps de la requête
+    const result = await response.json();
+
+    // Je n'ai plus qu'à attribuer les infos au state
+    recipes = result;
+  }
+
+  getRecipes();
 </script>
 
 <div class="container">
