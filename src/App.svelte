@@ -2,7 +2,7 @@
   import Markdown from "svelte-exmarkdown";
   import Icon from "@iconify/svelte";
 
-  const recipes = $state([
+  let recipes = $state([
     {
       id: 1,
       title: "Spaghetti Carbonara",
@@ -118,6 +118,20 @@
     const addRecipeForm = document.getElementById("add-recipe");
     addRecipeForm.reset();
   }
+
+  // Fonction de suppression d'une recette
+  function removeRecipe(recipeIdToDelete) {
+    // Je crée une copie de mon tableau de recettes
+    // Ce tableau va récupérer tous les éléments
+    // sauf celui dont l'id est égal à l'id de recette renseigné
+    recipes = recipes.filter((recipe) => recipe.id !== recipeIdToDelete);
+
+    // On va attribuer la copie de notre tableau
+    // sans l'élément supprimé
+    // recipes = updatedRecipes;
+
+    console.table($state.snapshot(recipes));
+  }
 </script>
 
 <div class="container">
@@ -186,7 +200,10 @@
                   <Icon icon="typcn:pencil" width="20" height="20" />
                 </div>
               </button>
-              <button aria-label="Supprimer">
+              <button
+                aria-label="Supprimer"
+                onclick={() => removeRecipe(recipe.id)}
+              >
                 <div class="btn-icon">
                   <Icon icon="typcn:times-outline" width="20" height="20" />
                 </div>
