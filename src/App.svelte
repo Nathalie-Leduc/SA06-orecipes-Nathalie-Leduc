@@ -89,6 +89,17 @@
     image: "",
     description: "",
   });
+
+  // Fonction d'ajout d'une recette
+  function addRecipe(event) {
+    // Je dois stopper l'événement par défaut
+    // du formulaire par le navigateur
+    event.preventDefault();
+
+    // Je peux faire un instantané du contenu de newRecipe
+    // en utilisant $state.snapshot()
+    console.log($state.snapshot(newRecipe));
+  }
 </script>
 
 <div class="container">
@@ -112,7 +123,7 @@
   <main>
     <section class="add-recipe">
       <h2>Ajouter une recette</h2>
-      <form>
+      <form onsubmit={addRecipe}>
         <label
           >Titre
           <input
