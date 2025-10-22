@@ -83,6 +83,12 @@
   ]);
 
   let filterRecipeName = $state("");
+
+  const newRecipe = $state({
+    title: "",
+    image: "",
+    description: "",
+  });
 </script>
 
 <div class="container">
@@ -109,15 +115,28 @@
       <form>
         <label
           >Titre
-          <input type="text" name="title" aria-label="Titre de la recette" />
+          <input
+            type="text"
+            name="title"
+            aria-label="Titre de la recette"
+            bind:value={newRecipe.title}
+          />
         </label>
         <label
           >Image URL
-          <input type="text" name="image" aria-label="URL de l'image" />
+          <input
+            type="text"
+            name="image"
+            aria-label="URL de l'image"
+            bind:value={newRecipe.image}
+          />
         </label>
         <label
           >Description
-          <textarea name="description" aria-label="Description de la recette"
+          <textarea
+            name="description"
+            aria-label="Description de la recette"
+            bind:value={newRecipe.description}
           ></textarea>
         </label>
         <button type="submit" aria-label="Ajouter votre recette">Ajouter</button
