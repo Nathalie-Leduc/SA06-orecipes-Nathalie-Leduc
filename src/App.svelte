@@ -96,9 +96,27 @@
     // du formulaire par le navigateur
     event.preventDefault();
 
-    // Je peux faire un instantané du contenu de newRecipe
-    // en utilisant $state.snapshot()
-    console.log($state.snapshot(newRecipe));
+    // ... ? C'est quoi cet opérateur ?
+    // Spread Operator => va permettre de faire une copie des propriétés d'un objet
+    // On recrée un objet, on lui attribue les propriétés de newRecipe
+    // Puis on lui attribue un id calculé sur la longueur actuelle du tableau
+    const recipeToAdd = { ...newRecipe, id: recipes.length + 1 };
+
+    // Ensuite, je vais pusher la copie de mon objet (recipeToAdd)
+    recipes.push(recipeToAdd);
+    console.table($state.snapshot(recipes));
+
+    // Réinitialiser les champs
+
+    // Version longue et verbeuse mais efficace
+    // newRecipe.id = null;
+    // newRecipe.title = "";
+    // newRecipe.description = "";
+    // newRecipe.image = "";
+
+    // Version old but gold
+    const addRecipeForm = document.getElementById("add-recipe");
+    addRecipeForm.reset();
   }
 </script>
 
@@ -123,7 +141,7 @@
   <main>
     <section class="add-recipe">
       <h2>Ajouter une recette</h2>
-      <form onsubmit={addRecipe}>
+      <form id="add-recipe" onsubmit={addRecipe}>
         <label
           >Titre
           <input
