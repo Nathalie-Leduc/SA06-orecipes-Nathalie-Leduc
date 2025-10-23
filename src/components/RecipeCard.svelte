@@ -9,40 +9,57 @@
     description,
     recipes = $bindable(),
     getRecipes,
+    recipeToUpdate = $bindable(),
   } = $props();
+
+  /**
+   * @description - Fonction de récupération d'une seule recette
+   * @param {String} recipeId - Identifiant de la recette
+   */
+  async function getOneRecipe(recipeId) {
+    // On va catcher notre fenêtre de dialogue disponible dans notre composant
+    const dialog = document.getElementById("update-recipe-dialog");
+    // Puis on l'ouvre grâce à la méthode native showModal()
+    dialog.showModal();
+    // On stocke l'URL de notre api dans une variable :sparkles:
+    const apiEndpoint = "http://localhost:8090/api/collections/recipes/records";
+
+    // 1 - Je vais récupérer les informations de la recette
+    // déjà présente en API et l'attribuer à notre state newRecipe
+    const response = await fetch(`${apiEndpoint}/${recipeId}`);
+
+    // 2 - Je récupère les informations dans le corps de la requête
+    // et les traduit au format JSON
+    const recipeData = await response.json();
+
+    // 3 - On attribue les données de la recette récupérées
+    // au state. Les propriétés de l'objet stocké dans le
+    // state permettent aussi de mettre à jour les champs
+    // de notre formulaire dans la fenêtre de dialogue
+    recipeToUpdate = {
+      id: recipeData.id,
+      title: recipeData.title,
+      image: recipeData.image,
+      description: recipeData.description,
+    };
+  }
 
   /**
    * @description - Fonction de suppression d'une recette
    * @param {String} recipeIdToDelete - L'identifiant de la recette
    */
   async function removeRecipe(recipeIdToDelete) {
-    // 1 - Je modifie le endpoint de l'API avec celui de PocketBase
     const apiEndpoint = `http://localhost:8090/api/collections/recipes/records/${recipeIdToDelete}`;
-
-    // 2 - On ne touche rien ici, fetch() va envoyer la requête de suppresion
-    // C'est la propriété 'method' qui va lui indiquer qu'il faut supprimer (DELETE)
     const response = await fetch(apiEndpoint, {
       method: "DELETE",
     });
-
-    // La ressource désormais supprimée, je souhaite remettre à jour
-    // mon state. Mais comment faire ?
-
-    // Si je regarde ma fonction getRecipes() dans `App.svelte`
-    // je remarque qu'elle va chercher les données stockées sur l'API
-    // puis réassigne la valeur de la variables recipes de mon state.
-
-    // Je vais donc passer cette fonction en prop de mon composant
-    // et la réutiliser
-    // N'oubliez pas de l'indiquer aussi dans le composant en prop
-    // dans `App.svelte`
     await getRecipes();
   }
 </script>
 
 <article>
   <div class="article-btns">
-    <button aria-label="Modifier">
+    <button aria-label="Modifier" onclick={() => getOneRecipe(id)}>
       <div class="btn-icon">
         <Icon icon="typcn:pencil" width="20" height="20" />
       </div>

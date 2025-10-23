@@ -1,16 +1,20 @@
 <script>
   import { onMount } from "svelte";
   import RecipeCard from "./components/RecipeCard.svelte";
+  import UpdateRecipeForm from "./components/UpdateRecipeForm.svelte";
 
   let recipes = $state([]);
 
   let filterRecipeName = $state("");
 
-  const newRecipe = $state({
+  let newRecipe = $state({
     title: "",
     image: "",
     description: "",
   });
+
+  // Ici, je crée un nouveau state
+  let recipeToUpdate = $state({});
 
   /**
    * @description - Fonction d'ajout d'une recette
@@ -50,9 +54,6 @@
 
     // On va traduire au format JSON le corps de la requête
     const result = await response.json();
-
-    // Ici, je remarque que result renvoie un tableau avec différentes infos
-    console.log(result);
 
     // Je n'ai plus qu'à attribuer les infos au state
     // result.items me renvoie le bon tableau avec uniquement les recettes
@@ -130,8 +131,11 @@
             image={recipe.image}
             description={recipe.description}
             bind:recipes
+            bind:recipeToUpdate
             {getRecipes}
           />
+
+          <UpdateRecipeForm {getRecipes} bind:recipeToUpdate />
         {/if}
       {/each}
     </section>
