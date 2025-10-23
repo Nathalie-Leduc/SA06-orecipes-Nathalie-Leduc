@@ -1,4 +1,5 @@
 <script>
+  import { onDestroy, onMount } from "svelte";
   import RecipeCard from "./components/RecipeCard.svelte";
 
   let recipes = $state([]);
@@ -49,7 +50,7 @@
   // au lancement de notre application
   async function getRecipes() {
     // 1 - Je renseigne l'adresse de l'API pour récupérer mes données
-    const apiEndpoint = "http://localhost:3000/recipes";
+    const apiEndpoint = "http://localhost:8090/api/collections/recipes/records";
 
     // J'utilise fetch() pour faire appel à mon API
     // repsonse contient toutes les infos renvoyés par le serveur
@@ -59,11 +60,19 @@
     // On va traduire au format JSON le corps de la requête
     const result = await response.json();
 
+    // Ici, je remarque que result renvoie un tableau avec différentes infos
+    console.log(result);
+
     // Je n'ai plus qu'à attribuer les infos au state
-    recipes = result;
+    // result.items me renvoie le bon tableau avec uniquement les recettes
+    recipes = result.items;
   }
 
-  getRecipes();
+  // On indique qu'au montage du composant,
+  // on va appeler notre fonction pour l'affichage des recettes
+  onMount(async () => {
+    await getRecipes();
+  });
 </script>
 
 <div class="container">
