@@ -7,19 +7,18 @@
   let { id, title, image, description, recipes = $bindable() } = $props();
 
   // Fonction de suppression d'une recette
-  function removeRecipe(recipeIdToDelete) {
-    // Je crée une copie de mon tableau de recettes
-    // Ce tableau va récupérer tous les éléments
-    // sauf celui dont l'id est égal à l'id de recette renseigné
-    recipes = recipes.filter(
-      (recipeParam) => recipeParam.id !== recipeIdToDelete
-    );
+  async function removeRecipe(recipeIdToDelete) {
+    // 1 - Je renseigne l'adresse de l'API pour récupérer mes données
+    const apiEndpoint = `http://localhost:3000/recipes/${recipeIdToDelete}`;
 
-    // On va attribuer la copie de notre tableau
-    // sans l'élément supprimé
-    // recipes = updatedRecipes;
+    // J'utilise fetch() pour faire appel à mon API
+    // repsonse contient toutes les infos renvoyés par le serveur
+    // MDN : https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
+    const response = await fetch(apiEndpoint, {
+      method: "DELETE",
+    });
 
-    console.table($state.snapshot(recipes));
+    console.log(response);
   }
 </script>
 
