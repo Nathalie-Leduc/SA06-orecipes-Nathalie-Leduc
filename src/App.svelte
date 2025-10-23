@@ -2,6 +2,7 @@
   import { onMount } from "svelte";
   import RecipeCard from "./components/RecipeCard.svelte";
   import UpdateRecipeForm from "./components/UpdateRecipeForm.svelte";
+  import Header from "./components/Header.svelte";
 
   let recipes = $state([]);
 
@@ -66,21 +67,7 @@
 </script>
 
 <div class="container">
-  <header>
-    <!-- Logo du site -->
-    <a href="/">
-      <img src="logo.png" alt="Logo" class="logo" aria-hidden="true" />
-    </a>
-
-    <!-- Filtre de recherche de recettes -->
-    <form>
-      <input
-        type="text"
-        placeholder="Rechercher une recette"
-        bind:value={filterRecipeName}
-      />
-    </form>
-  </header>
+  <Header bind:filterRecipeName />
 
   <!-- Section principale du site -->
   <main>
@@ -148,27 +135,6 @@
     padding: 1rem;
     max-width: 1200px;
     margin: auto;
-  }
-
-  /* Entête de page */
-  header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    img,
-    form {
-      padding: 1rem;
-      width: 100%;
-      max-width: 500px;
-      display: flex;
-      align-items: center;
-
-      input {
-        width: 90%;
-        margin: auto;
-      }
-    }
   }
 
   /* Formulaire d'ajout d'une recette */
