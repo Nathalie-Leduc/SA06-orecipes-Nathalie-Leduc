@@ -55,6 +55,19 @@
     });
     await getRecipes();
   }
+
+  /**
+   * @description - Fonction qui permet d'ouvrir ou fermer la fenêtre de dialogue
+   */
+  function toggleDialog() {
+    const dialog = document.getElementById("remove-recipe-dialog");
+
+    if (dialog.open) {
+      dialog.close();
+    } else {
+      dialog.showModal();
+    }
+  }
 </script>
 
 <article>
@@ -64,7 +77,7 @@
         <Icon icon="typcn:pencil" width="20" height="20" />
       </div>
     </button>
-    <button aria-label="Supprimer" onclick={() => removeRecipe(id)}>
+    <button aria-label="Supprimer" onclick={toggleDialog}>
       <div class="btn-icon">
         <Icon icon="typcn:times-outline" width="20" height="20" />
       </div>
@@ -76,6 +89,12 @@
   <h2>{title}</h2>
   <Markdown md={description} />
 </article>
+
+<dialog id="remove-recipe-dialog">
+  <h3>Voulez-vous supprimer la recette ?</h3>
+  <button type="button" onclick={() => removeRecipe(id)}>Oui</button>
+  <button type="button" onclick={toggleDialog}>Non</button>
+</dialog>
 
 <style>
   /* Définition d'un article */
