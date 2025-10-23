@@ -2,34 +2,82 @@
   import Markdown from "svelte-exmarkdown";
   import Icon from "@iconify/svelte";
 
-  // Ici, je déclare des props qui sont des
-  // sorte de variables à intégrer dans mon composant
-  let { id, title, image, description, recipes = $bindable() } = $props();
+  let {
+    id,
+    title,
+    image,
+    description,
+    recipes = $bindable(),
+    getRecipes,
+    recipeToUpdate = $bindable(),
+  } = $props();
 
-  // Fonction de suppression d'une recette
+  /**
+   * @description - Fonction de récupération d'une seule recette
+   * @param {String} recipeId - Identifiant de la recette
+   */
+  async function getOneRecipe(recipeId) {
+    // On va catcher notre fenêtre de dialogue disponible dans notre composant
+    const dialog = document.getElementById("update-recipe-dialog");
+    // Puis on l'ouvre grâce à la méthode native showModal()
+    dialog.showModal();
+    // On stocke l'URL de notre api dans une variable :sparkles:
+    const apiEndpoint = "http://localhost:8090/api/collections/recipes/records";
+
+    // 1 - Je vais récupérer les informations de la recette
+    // déjà présente en API et l'attribuer à notre state newRecipe
+    const response = await fetch(`${apiEndpoint}/${recipeId}`);
+
+    // 2 - Je récupère les informations dans le corps de la requête
+    // et les traduit au format JSON
+    const recipeData = await response.json();
+
+    // 3 - On attribue les données de la recette récupérées
+    // au state. Les propriétés de l'objet stocké dans le
+    // state permettent aussi de mettre à jour les champs
+    // de notre formulaire dans la fenêtre de dialogue
+    recipeToUpdate = {
+      id: recipeData.id,
+      title: recipeData.title,
+      image: recipeData.image,
+      description: recipeData.description,
+    };
+  }
+
+  /**
+   * @description - Fonction de suppression d'une recette
+   * @param {String} recipeIdToDelete - L'identifiant de la recette
+   */
   async function removeRecipe(recipeIdToDelete) {
-    // 1 - Je renseigne l'adresse de l'API pour récupérer mes données
-    const apiEndpoint = `http://localhost:3000/recipes/${recipeIdToDelete}`;
-
-    // J'utilise fetch() pour faire appel à mon API
-    // repsonse contient toutes les infos renvoyés par le serveur
-    // MDN : https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
+    const apiEndpoint = `http://localhost:8090/api/collections/recipes/records/${recipeIdToDelete}`;
     const response = await fetch(apiEndpoint, {
       method: "DELETE",
     });
+    await getRecipes();
+  }
 
-    console.log(response);
+  /**
+   * @description - Fonction qui permet d'ouvrir ou fermer la fenêtre de dialogue
+   */
+  function toggleDialog() {
+    const dialog = document.getElementById("remove-recipe-dialog");
+
+    if (dialog.open) {
+      dialog.close();
+    } else {
+      dialog.showModal();
+    }
   }
 </script>
 
 <article>
   <div class="article-btns">
-    <button aria-label="Modifier">
+    <button aria-label="Modifier" onclick={() => getOneRecipe(id)}>
       <div class="btn-icon">
         <Icon icon="typcn:pencil" width="20" height="20" />
       </div>
     </button>
-    <button aria-label="Supprimer" onclick={() => removeRecipe(id)}>
+    <button aria-label="Supprimer" onclick={toggleDialog}>
       <div class="btn-icon">
         <Icon icon="typcn:times-outline" width="20" height="20" />
       </div>
@@ -41,6 +89,12 @@
   <h2>{title}</h2>
   <Markdown md={description} />
 </article>
+
+<dialog id="remove-recipe-dialog">
+  <h3>Voulez-vous supprimer la recette ?</h3>
+  <button type="button" onclick={() => removeRecipe(id)}>Oui</button>
+  <button type="button" onclick={toggleDialog}>Non</button>
+</dialog>
 
 <style>
   /* Définition d'un article */
