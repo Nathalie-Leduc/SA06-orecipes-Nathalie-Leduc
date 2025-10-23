@@ -2,23 +2,41 @@
   import Markdown from "svelte-exmarkdown";
   import Icon from "@iconify/svelte";
 
-  // Ici, je déclare des props qui sont des
-  // sorte de variables à intégrer dans mon composant
-  let { id, title, image, description, recipes = $bindable() } = $props();
+  let {
+    id,
+    title,
+    image,
+    description,
+    recipes = $bindable(),
+    getRecipes,
+  } = $props();
 
-  // Fonction de suppression d'une recette
+  /**
+   * @description - Fonction de suppression d'une recette
+   * @param {String} recipeIdToDelete - L'identifiant de la recette
+   */
   async function removeRecipe(recipeIdToDelete) {
-    // 1 - Je renseigne l'adresse de l'API pour récupérer mes données
-    const apiEndpoint = `http://localhost:3000/recipes/${recipeIdToDelete}`;
+    // 1 - Je modifie le endpoint de l'API avec celui de PocketBase
+    const apiEndpoint = `http://localhost:8090/api/collections/recipes/records/${recipeIdToDelete}`;
 
-    // J'utilise fetch() pour faire appel à mon API
-    // repsonse contient toutes les infos renvoyés par le serveur
-    // MDN : https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
+    // 2 - On ne touche rien ici, fetch() va envoyer la requête de suppresion
+    // C'est la propriété 'method' qui va lui indiquer qu'il faut supprimer (DELETE)
     const response = await fetch(apiEndpoint, {
       method: "DELETE",
     });
 
-    console.log(response);
+    // La ressource désormais supprimée, je souhaite remettre à jour
+    // mon state. Mais comment faire ?
+
+    // Si je regarde ma fonction getRecipes() dans `App.svelte`
+    // je remarque qu'elle va chercher les données stockées sur l'API
+    // puis réassigne la valeur de la variables recipes de mon state.
+
+    // Je vais donc passer cette fonction en prop de mon composant
+    // et la réutiliser
+    // N'oubliez pas de l'indiquer aussi dans le composant en prop
+    // dans `App.svelte`
+    await getRecipes();
   }
 </script>
 
