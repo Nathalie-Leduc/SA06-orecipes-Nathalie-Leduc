@@ -1,40 +1,88 @@
-# Challenge de la saison : O'Recipes
+# O'Recipes
 
-## Présentation
+Application web de gestion de recettes de cuisine, développée avec Svelte 5 et Vite,
+dans le cadre de la formation Concepteur Développeur d'Applications (O'clock).
 
-Salut intrépide développeur 👋. Il paraît que tu es en pleine découverte de Svelte ? C'est une bonne idée ! C'est un framework front-end pas mal pour débuter !
+L'application permet de consulter, ajouter, modifier, supprimer et filtrer des recettes.
+Les données sont stockées via une API REST **PocketBase**.
 
-On te propose de travailler sur un projet fil rouge tout au long de cette saison : réaliser une application Web de gestion de recettes de cuisine 🍽️.
+## Stack technique
 
-Ce repository est celui dans lequel tu écriras le code pour les différents challenges. Un énoncé est fourni chaque jour.
+- **Svelte 5** — framework de composants (runes : `$props`, `$state`)
+- **Vite** — serveur de développement et build
+- **@iconify/svelte** — icônes
+- **svelte-exmarkdown** — rendu Markdown
+- **PocketBase** — back-end / API REST (source de données)
 
-Dans ce repository les fichiers nécessaires sont en place, des images de recettes sont disponibles dans le dossier _public_.
+## Architecture
 
-Les fichiers que tu peux avoir besoin de modifier pour les challenges sont : _index.html_, _src/app.css_, _src/App.svelte_. Les autres fichiers c'est pour les outils (notamment Svelte et npm) et la configuration de ces outils. 
+```
+.
+├── index.html
+├── vite.config.js
+├── public/                 Images des recettes (.webp)
+└── src/
+    ├── main.js             Point d'entrée
+    ├── App.svelte          Composant racine (état + logique API)
+    ├── app.css             Styles globaux
+    └── components/
+        ├── Header.svelte        En-tête + barre de recherche
+        ├── RecipeList.svelte    Liste des recettes
+        ├── RecipeCard.svelte    Carte d'une recette (réutilisable)
+        ├── RecipeForm.svelte    Formulaire d'ajout / d'édition
+        └── ConfirmModal.svelte  Modale de confirmation de suppression
+```
 
-## Démarrage du premier challenge
+## Fonctionnalités
 
-Ouvre un terminal (tu peux utiliser celui qui est intégré dans VSCode), vérifie que tu es bien dans le dossier de ton challenge, pour cela tu peux utiliser par exemple la commande `ls` pour lister les fichiers et dossiers du répertoire de travail du terminal : tu devrais voir notamment un fichier _package.json_.
+- Affichage de la liste des recettes (chargées depuis l'API au montage)
+- Ajout d'une recette via un formulaire
+- Modification d'une recette existante
+- Suppression d'une recette **après confirmation** (modale dédiée)
+- Filtrage des recettes en temps réel par nom
+- Composants réutilisables, communication parent ↔ enfant via props et callbacks
+- Accessibilité : `aria-label` sur les boutons, texte alternatif sur les images
 
-Ce fichier, associé au fichier _package-lock.json_, permet de lister précisément les dépendances du projet, les _packages npm_ dont le projet a besoin pour fonctionner. 
+## Prérequis
 
-Quand on ouvre un projet configuré pour utiliser _npm_ et qu'il y a pas encore de dossier node_modules, il faut lancer la commande `npm install` (ou `npm i` en raccourci) pour télécharger les dépendances du projet.
+- Node.js (version 20 ou supérieure recommandée)
+- Un serveur **PocketBase** exposant une collection `recipes`, accessible sur
+  `http://localhost:8090`
 
-Ensuite, pour voir le résultat de ton travail dans un navigateur pendant que tu codes, il faut que tu lances la commande `npm run dev` => le résultat est disponible généralement sur l'URL http://localhost:5173, la commande indique l'URL de déploiement (ça peut être le port 5174, 5175 etc si tu as déjà d'autres projets lancés).
+## Installation
 
-Cette commande `npm run dev` surveille les modifications faites sur le code (au moment où un fichier est enregistré) et transforme les fichiers en code JavaScript optimisé et compréhensible par un navigateur, il ne faut donc pas l'arrêter. Si tu l'arrêtes par erreur, tu peux la relancer. Il faudra que tu lances cette commande chaque jour pour ton challenge. Le terminal dans lequel la commande est lancée n'est pas disponible pour appliquer d'autres commandes, donc pour commit il faudra que tu ouvres un autre terminal 😉.
+### 1. Installer les dépendances
 
-## Conseil
+```bash
+npm install
+```
 
-Il est conseillé de bien suivre la correction de chaque challenge et de récupérer le code du formateur si ton code n'était pas au point, comme ça tu partiras sur une bonne base pour le challenge suivant 💪
+### 2. Démarrer PocketBase
 
-**À partir du second challenge**, pour récupérer facilement le code du formateur, tu peux lancer la commande `./update-teacher.sh`.
+Téléchargement depuis le site officiel : https://pocketbase.io/
+Lancement du serveur : ./pocketbase serve
 
-Il faut être dans le dépôt courant pour lancer la commande et indiquer le lien git SSH du dépôt du formateur (`git@github.com/.../XYZ.git`).
+Lancer le serveur PocketBase (port `8090`) avec une collection `recipes`
+contenant les champs `title`, `image`, `description`.
 
-Cette commande permet de :
+### 3. Lancer l'application
 
-- copier le code du formateur dans ton dépôt
-- faire automatiquement un `commit` sur la version du code de ton formateur
-- mettre en place les dépendances npm.
+```bash
+npm run dev       # serveur de développement
+npm run build     # build de production (dossier dist/)
+npm run preview   # prévisualisation du build
+```
 
+Le serveur de développement est accessible sur `http://localhost:5173`.
+
+## Scripts npm
+
+| Script | Description |
+|--------|-------------|
+| `npm run dev` | Serveur de développement Vite |
+| `npm run build` | Build de production (`dist/`) |
+| `npm run preview` | Prévisualisation du build |
+
+## Auteur
+
+Nathalie Leduc — formation CDA, O'clock.
